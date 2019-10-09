@@ -1,83 +1,55 @@
-This page will guide you through the installation of CUPyDO and its dependices on Linux machines, both for serial and parallel build.
+This page will guide you through the installation of CUPyDO and its dependencies, both for serial and parallel build.
 
-## Installation of dependencies
+## Linux
+Note that this build is using GNU compilers and OpenBlas.
 
-### CMake
+**Required packages**
+```bash
+sudo apt-get install build-essential
+sudo apt-get install cmake
+sudo apt-get install python2.7 python2.7-dev libpython2.7-dev
+sudo apt-get install swig
+sudo apt-get install python-numpy python-scipy
+```
 
-CMake can be installed using the APT package manager:
+**Optional packages for parallel build**
+```bash
+sudo apt-get install libopenblas-dev liblapack-dev
+sudo apt-get install openmpi-bin openmpi-common libopenmpi-dev
+sudo apt-get install petsc-dev
+sudo apt-get install python-mpi4py
+sudo apt-get install python-petsc4py
+```
 
-    $ sudo apt-get install cmake
+**Compilation**
+```bash
+mkdir build && cd build
+[export INCLUDE=${INCLUDE}:/path/to/petsc/include]
+cmake [-DWITH_MPI=ON] [-DCMAKE_BUILD_TYPE=Debug] ..
+make -j4
+make install
+```
+Notes:
+* `export INCLUDE=${INCLUDE}:/path/to/petsc/include` will allow cmake to find PETSc. `path/to/petsc/include` is usually `/usr/lib/petscdir/version/` on Ubuntu/Debian using apt.
+* `-DWITH_MPI=ON` (default = OFF) will compile the parallel version of CUPyDO. This requires MPI and PETSc (and their respective Python bindings).
+* `-DCMAKE_BUILD_TYPE=Debug` (default = Release) will compile a debug version of CUPyDO. The options -g -Wall and -Wextra are set to the compiler and will result in printing all the compilation warnings. Several debug messages are also printed on screen by CUPyDO during execution.
+* The "install" step is mandatory. It copies the binaries in `CUPyDO/ccupydo`.
 
-### Python (version 2.7)
+**Testing**
+```bash
+ctest [-R include_pattern] [-E exclude_pattern] -j4
+```
 
-Python 2.7 might be natively installed on your system. The command:
+**Running**
+Run test file (serial or parallel shared memory)
+```bash
+python run.py path/to/testfile_fsi.py -n4
+```
+or (parallel distributed memory)
+```bash
+mpirun -n4 python run.py path/to/testfile_fsi.py
+```
 
-    $ python --version
+## Windows 10
 
-should print something like:
-
-    $ Python 2.7.X
-
-If Python is not installed on your system, you can use the package manager:
-
-    $ sudo apt-get install python2.7 python2.7-dev libpython2.7-dev
-
-You might also install python-pip (for Python 2.7), which is a package manager dedicated to Python libraries:
-
-    $ sudo apt-get install python-pip
-
-Python modules such as numpy or scipy can be easily installed with pip:
-
-    $ sudo pip install numpy scipy
-
-### MPI and mpi4py (only for parallel build)
-
-The OpenMPI package can be installed using the APT package manager:
-
-    $ sudo apt-get install openmpi-bin openmpi-common libopenmpi-dev
-
-and the Python bindings (mpi4py) can be installed using pip:
-
-    $ sudo pip install mpi4py
-
-The mpi4py package might be installed under /usr/local/lib/python2.7/dist-packages.
-
-Note that MPI and mpi4py are not required for a serial build of CUPyDO.
-
-### PETSc and petsc4py (only for parallel build)
-
-PETSc could be installed using apt-get and the Python bindings using pip as for OpenMPI and mpi4py. However, we recommend using only pip to install petsc4py:
-
-    $ sudo pip install petsc4py
-
-as it will automatically resolve the dependencies and install the PETSc library in addition to the Python bindings. PETSc and petsc4py might be installed under /usr/local/lib/python2.7/dist-packages as well.
-
-Note that PETSc and petsc4py are not required for a serial build of CUPyDO.
-
-### SWIG
-
-SWIG can be installed by using the APT package manager:
-
-    $ sudo apt-get install swig
-
-## Compilation of CUPyDO
-
-We recommend to compile CUPyDO out of the sources. From the CUPyDO main directory, create and enter a new build folder:
-
-    $ mkdir build
-    $ cd build
-
-Configure the compilation using CMake. For a default serial build:
-
-    $ cmake ..
-
-If all the dependencies are correctly set up on your system, the configuration should end without any error. Then simply use the command:
-
-    $ make install
-
-to build and install CUPyDO. All the libraries and the modules will be put in a _ccupydo_ directory.
-
-### Other options for building CUPyDO
-
-* **-DWITH_MPI=ON** (default = OFF) will compile the parallel version of CUPyDO. This requires MPI and PETSc (and their respective Python bindings)
-* **-DCMAKE_BUILD_TYPE=Debug** (default = Release) will compile a debug version of CUPyDO. The options -g -Wall and -Wextra are set to the compiler and will result in printing all the compilation warnings. Several debug messages are also printed on screen by CUPyDO during execution.
+## Mac OS X
