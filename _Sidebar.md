@@ -12,3 +12,5 @@
     * [[Flow]]
     * [[VLM]]
 * [[User documentation]]
+  * [[CUPyDO interface]]
+  * [[old]]
