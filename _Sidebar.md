@@ -2,7 +2,6 @@
 * [[Overview & capabilities]]
 * [[Installation]]
   * [[CUPyDO]]
-    * [[Linux]]
   * [[Interfaced solvers]]
   * [[Actual build instructions]]
   * [[Linux installation]]
