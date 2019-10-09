@@ -1,5 +1,5 @@
 ## User documentation
-CUPyDO simulations are run through interfaces. Each interface is documented below:
+CUPyDO simulations are run through interfaces. Examples are available in [tests](https://github.com/ulgltas/CUPyDO/tree/master/tests) and each interface is documented below:
 * [[CUPyDO interface]]
 * [[Metafor interface]]
 * [[RBM interface]]
