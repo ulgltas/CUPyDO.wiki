@@ -1,4 +1,5 @@
 ## SU2
+https://su2code.github.io
 
 ### Linux
 ```bash
