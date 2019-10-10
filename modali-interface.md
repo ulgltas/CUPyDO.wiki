@@ -7,7 +7,7 @@ import numpy as np
 def getParams():
     p = {}
     # Input file contining the modes
-    p['File'] = os.path.abspath(os.path.join(os.path.dirname(__file__), 'models/agard_modes.csv'))
+    p['File'] = os.path.abspath(os.path.join(os.path.dirname(__file__), 'relative/path/to/modes.csv'))
     # Modal matrices given as numpy array, must be of size mXm, where m is the number of modes
     p['M_q'] = np.diag([double, ...]) # mass matrix ()
     p['C_q'] = np.zeros((m, m), dtype=float) # damping matrix
