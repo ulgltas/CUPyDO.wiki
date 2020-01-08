@@ -1,5 +1,5 @@
 ## Waves/flow
-https://github.com/ulgltas/waves
+https://gitlab.uliege.be/am-dept/waves
 
 ### Linux
 **Required packages**
@@ -13,7 +13,7 @@ sudo apt-get install python-matplotlib
 ```
 **Compilation**
 ```bash
-git clone git@github.com:ulgltas/waves.git
+git clone https://gitlab.uliege.be/am-dept/waves
 cd waves
 mkdir build && cd build
 cmake -C disable-trilinos.cmake ..
