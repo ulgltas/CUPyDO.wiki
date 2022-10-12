@@ -8,7 +8,7 @@
     * [[modali]]
     * [[GetDP]]
     * [[SU2]]
-    * [[Flow]]
+    * [[DART]]
     * [[PFEM]]
     * [[VLM]]
 * [[User documentation]]
