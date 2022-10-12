@@ -16,6 +16,6 @@ sudo apt-get install libvtk6.3 libvtk6-dev libvtk6-qt-dev python-vtk6 python-pyq
 * [[modali]] - https://github.com/ulgltas/modali - [v1.0.1](https://github.com/ulgltas/modali/releases/tag/v1.0.1)
 * [[GetDP]] - http://getdp.info/
 * [[SU2]] - https://su2code.github.io/ - [v6.2.0](https://github.com/su2code/SU2/releases/tag/v6.2.0)
-* [[Flow]] - https://gitlab.uliege.be/am-dept/waves - [v1.9](https://gitlab.uliege.be/am-dept/waves/-/releases)
+* [[DART]] - https://gitlab.uliege.be/am-dept/dartflo- [v1.2.0](https://gitlab.uliege.be/am-dept/dartflo/-/releases)
 * [[PFEM]] - https://gitlab.uliege.be/am-dept/PFEM - [v1.1](https://gitlab.uliege.be/am-dept/PFEM/tags/v1.1)
 * [[VLM]] - https://github.com/ulgltas/VLM - [v1.0.0](https://github.com/ulgltas/VLM/releases/tag/v1.0.0)
