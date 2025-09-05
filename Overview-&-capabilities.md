@@ -1,1 +1,0 @@
-This page gives a short overview of the code and summarizes the main capabilities.

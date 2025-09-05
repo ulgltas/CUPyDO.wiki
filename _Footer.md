@@ -1,1 +1,0 @@
-**CUPyDO**, Department of Aerospace and Mechanical Engineering - University of Liège (Belgium), 2016-2022.

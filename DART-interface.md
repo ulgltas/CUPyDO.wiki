@@ -1,2 +1,0 @@
-## DART interface
-The configuration of the interface of DART for CUPyDO consists in a list of parameters defined as dictionary in a python function, and of a gmsh model (geometry or mesh) file. The documentation can be found [here](https://gitlab.uliege.be/am-dept/dartflo/-/wikis/use_api_cupydo) and the full set of parameters [here](https://gitlab.uliege.be/am-dept/dartflo/-/wikis/use_api_cupydo).
